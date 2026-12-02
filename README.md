@@ -1,6 +1,6 @@
 # QazTwin Lite
 
-> **About this copy.** Built in one day at Claude Code Build Day (2 December 2026, Digital Twin Lite track);
+> **About this copy.** Developed in one day for **Claude Code Build Day by Anthropic** (2 December 2026, Digital Twin Lite track);
 > this is a public copy of the submission. The hackathon's case data pack (the AstanaBetonProm Excel, two
 > machine passports, `benchmarks_kz.json` and `iot_emulator.py`) belongs to the organisers and is **not included**.
 > The app starts on five generated example plants instead. Figures quoted below for AstanaBetonProm come from that
