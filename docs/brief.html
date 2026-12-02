@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Twin Lite Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a briefing for a hackathon team, read once, acted on today
+   IDEA a precast-concrete plant's shift board: the line drawn as stations, money leaking out of it in ₸
+   PICTURE the AstanaBetonProm line, 4 stations on a conveyor, red leak tags hanging under the 3 bottlenecks
+   COLOUR white ground, black ink, concrete #d8d8d4 planes, safety yellow #ffe600 for "us", leak red #d6372b
+   TYPE Hanken Grotesk 800 for titles and figures, Hanken Grotesk 400/500 for text
+   LAYOUT title + verdict across the top, line picture full width beneath; then bands; phone: stations stack vertically */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111110,#efeee9);--mute:light-dark(#55544f,#a9a79f);--con:light-dark(#d8d8d4,#2c2c2a);--con2:light-dark(#ecebe7,#232321);--rule:light-dark(#c9c8c2,#3d3d3a);--yel:#ffe600;--red:light-dark(#d6372b,#ff6b5e);--grn:light-dark(#2f7d4f,#6fcf97)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.con{background:var(--con)}
+.con2{background:var(--con2)}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800;max-width:20ch}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:800;margin-bottom:14px;max-width:28ch}
+h3{font-size:19px;font-weight:700;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+.lead{font-size:18px;max-width:62ch}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+nav.scroll{display:flex;gap:6px 18px;flex-wrap:nowrap;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--rule);background:var(--bg);font-size:15px;font-weight:500}
+nav.scroll a{flex:none;text-decoration:none;padding:8px 0;min-height:44px;display:inline-flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{text-decoration:underline}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:28px}
+.total{font-size:clamp(40px,7vw,76px);font-weight:800;line-height:1;letter-spacing:-.03em}
+.total small{display:block;font-size:15px;font-weight:500;letter-spacing:0;color:var(--mute);margin-top:8px;line-height:1.4}
+.line{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding-top:8px}
+.line::before{content:"";position:absolute;left:0;right:0;top:118px;height:10px;background:repeating-linear-gradient(90deg,var(--ink) 0 14px,transparent 14px 22px);opacity:.85}
+.st{position:relative;z-index:1}
+.mach{height:110px;background:var(--bg);border:2px solid var(--ink);display:flex;flex-direction:column;justify-content:space-between;padding:10px 12px;box-shadow:6px 6px 0 var(--rule)}
+.mach b{font-size:16px;line-height:1.2}
+.mach span{font-size:13px;color:var(--mute)}
+.base{height:22px;margin:0 12px;background:var(--ink)}
+.leak{margin-top:14px;border-left:4px solid var(--red);padding:6px 0 6px 12px}
+.leak .v{font-size:clamp(22px,2.6vw,30px);font-weight:800;color:var(--red);line-height:1.1}
+.leak p{font-size:14px;margin:4px 0 0}
+.ok{border-left-color:var(--rule)}
+.ok .v{color:var(--mute)}
+.stackbar{display:flex;height:28px;margin:26px 0 8px;border:2px solid var(--ink)}
+.stackbar div{height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{background:var(--bg);border:1px solid var(--rule);padding:18px}
+.con .card{border-color:transparent}
+ul,ol{margin:0 0 12px;padding-left:20px}
+li{margin:4px 0}
+.score{display:grid;grid-template-columns:minmax(9em,12em) minmax(0,1fr) 3.2em;gap:8px 14px;align-items:center;font-size:15px}
+.score .bar{height:18px;background:var(--ink)}
+.score .bar.y{background:var(--yel);outline:2px solid var(--ink);outline-offset:-2px}
+.score .pts{text-align:right;font-weight:700}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+td.r,th.r{text-align:right}
+tr.sum td{font-weight:800;border-top:2px solid var(--ink)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border:1px solid var(--ink);white-space:nowrap}
+.tag.y{background:var(--yel);color:#111;border-color:#111}
+.day{display:grid;grid-template-columns:7em repeat(24,minmax(0,1fr));gap:2px 1px;font-size:13px;align-items:center}
+.day .h{height:26px}
+.day .lab{font-weight:600;padding-right:8px}
+.z-d{background:color-mix(in srgb,var(--red) 22%,var(--bg))}
+.z-n{background:var(--con)}
+.s1{background:var(--ink)}
+.cyc{background:var(--red)}
+.cyc2{background:var(--grn)}
+.hrs{display:grid;grid-template-columns:7em repeat(24,minmax(0,1fr));font-size:12px;color:var(--mute);margin-top:4px}
+.ladder{display:grid;gap:10px}
+.rung{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:4px 18px;align-items:center}
+.rung .b{height:38px;background:var(--con);display:flex;align-items:center;padding:0 12px;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden}
+.rung.us .b{background:var(--yel);color:#111;outline:2px solid var(--ink);outline-offset:-2px}
+.rung .n{font-weight:700}
+.rung .n span{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.flow div{border:2px solid var(--ink);margin-right:-2px;padding:14px;background:var(--bg)}
+.flow div:nth-child(odd){background:var(--con2)}
+.flow b{display:block;font-size:16px;margin-bottom:4px}
+.flow .ai{background:var(--yel)!important;color:#111}
+.flow p{font-size:14px;margin:0}
+.src li{font-size:14px;overflow-wrap:anywhere}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.top{grid-template-columns:1fr}.g3{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr 1fr}.flow div{margin:0 -2px -2px 0}}
+@media(max-width:600px){
+.line{grid-template-columns:1fr;gap:18px}.line::before{display:none}
+.mach{height:auto;gap:6px}.base{display:none}
+.g2,.g3,.flow{grid-template-columns:1fr}
+.score{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2.6em}
+.rung{grid-template-columns:1fr}
+.day,.hrs{grid-template-columns:4.6em repeat(24,minmax(0,1fr))}
+table{font-size:13px}th,td{padding:6px 6px 6px 0}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:700;flex:none;max-width:40%}
+}
+@media(prefers-reduced-motion:no-preference){.leak .v{animation:drip .9s ease-out both}.st:nth-child(2) .leak .v{animation-delay:.15s}.st:nth-child(3) .leak .v{animation-delay:.3s}@keyframes drip{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="in">
+ <div class="top">
+  <div>
+   <h1>A precast plant in Astana loses about 1 million ₸ a month, and its Excel log already shows where</h1>
+   <p class="lead" style="margin-top:16px">This is the Digital Twin Lite case, explained from zero. The task is to turn a factory's paper and Excel records into a working model that finds these losses on its own, proves the numbers, and lets the director try changes before making them.</p>
+  </div>
+  <div class="total num">1 013 791 ₸<small>measurable losses per month at AstanaBetonProm, the jury's reference answer (data pack sheet 5, ±5% tolerance)</small></div>
+ </div>
+
+ <div class="line" aria-label="AstanaBetonProm production line">
+  <div class="st"><div class="mach"><b>1. Concrete batching unit</b><span>45 kW · 15 m³/h</span></div><div class="base"></div>
+   <div class="leak ok"><div class="v">no loss</div><p>Runs normally in the log.</p></div></div>
+  <div class="st"><div class="mach"><b>2. Vibropress VP-120KZ</b><span>30 kW · 120 m²/h · service every 500 h</span></div><div class="base"></div>
+   <div class="leak"><div class="v num">730 750 ₸</div><p>Defects jumped from 2% to 7% on 26–30 Oct. The press is at 485 engine hours, past the 480 h point where its passport requires diagnostics.</p></div></div>
+  <div class="st"><div class="mach"><b>3. Steam-curing chamber KP-60E</b><span>60 kW · 2 cycles × 6 h · 360 kWh each</span></div><div class="base"></div>
+   <div class="leak"><div class="v num">203 465 ₸</div><p>Both cycles run on the day tariff. Moving one to night (14.50 instead of 40.19 ₸/kWh) saves this.</p>
+   <div class="v num" style="margin-top:10px">79 576 ₸</div><p>1.5 h of idle preheating a day at 60 kW, producing nothing.</p></div></div>
+  <div class="st"><div class="mach"><b>4. Packaging line</b><span>5 kW · manual + stretch wrapper</span></div><div class="base"></div>
+   <div class="leak ok"><div class="v">no loss</div><p>Not a bottleneck in this case.</p></div></div>
+ </div>
+
+ <div class="stackbar" role="img" aria-label="Share of losses: defects 72%, night tariff 20%, idle preheat 8%">
+  <div style="width:72.1%;background:var(--red)"></div><div style="width:20.1%;background:var(--ink)"></div><div style="width:7.8%;background:var(--mute)"></div>
+ </div>
+ <div class="legend"><span><i style="background:var(--red)"></i>Excess defects, 72%</span><span><i style="background:var(--ink)"></i>Day-tariff curing, 20%</span><span><i style="background:var(--mute)"></i>Idle preheat, 8%</span><span class="mute">Plus a one-off 1 200 000 ₸ repair risk if the press misses service. Kept separate, per the brief.</span></div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+ <a href="#problem">The problem</a><a href="#task">What we must build</a><a href="#data">The data pack</a><a href="#tariff">The tariff day</a><a href="#market">Who solves this today</a><a href="#kz">Kazakhstan</a><a href="#steal">Ideas to borrow</a><a href="#ours">Our version</a><a href="#plan">Plan</a><a href="#sources">Sources</a>
+</nav>
+
+<section class="band" id="problem">
+<div class="in g2">
+ <div>
+  <h2>Small plants run on Excel and paper, and real twins cost tens of millions of tenge</h2>
+  <p>A <b>digital twin</b> is a software copy of a factory: the same machines, flows and costs, kept in sync with the real plant, so you can see where money goes and test changes safely. Big manufacturers (think Mercedes-Benz or Efes) build them on sensors, SCADA (machine control and monitoring), MES (shop-floor tracking software) and integrators. That costs tens of millions of tenge, plus months of work.</p>
+  <p>According to the brief, <b>more than 80%</b> of small and mid-size plants in Kazakhstan have none of that: no sensors, no MES. Their data lives in an Excel shift log, a paper journal and the electricity bill. The losses are in there, but nobody adds them up.</p>
+ </div>
+ <div>
+  <h3>The idea of a "Lite" twin</h3>
+  <ul>
+   <li><b>Start with what the plant already has.</b> A manager enters machines and uploads the shift log and equipment passports. That takes about 15 minutes, with no hardware.</li>
+   <li><b>Exact maths, not guesses.</b> Unit cost, kWh per m², OEE and engine hours come from fixed formulas.</li>
+   <li><b>AI explains and recommends.</b> It reads documents, compares against benchmarks and writes advice like "move one cycle to night, save 203 000 ₸/month".</li>
+   <li><b>Grow into Pro.</b> Later, one machine at a time switches from manual input to live sensor data. That is the business model: free Lite, paid Pro.</li>
+  </ul>
+ </div>
+</div>
+</section>
+
+<section class="band con" id="task">
+<div class="in">
+ <h2>What the jury will check: 4 must-haves, then 100 points</h2>
+ <div class="g2">
+  <div>
+   <h3>Entry checklist (miss one and we're not scored)</h3>
+   <ol>
+    <li><b>Web portal</b> with a company account and a chain builder of 3–5 stages.</li>
+    <li><b>Hybrid logic.</b> Deterministic code for the numbers; the LLM only extracts data from documents, spots anomalies and writes recommendations.</li>
+    <li><b>What-If simulator</b> with at least 3 sliders (raw material price, order volume, shifts, downtime) recalculating charts and profit in ₸.</li>
+    <li><b>Lite → Pro.</b> An endpoint that receives <code>iot_emulator.py</code> telemetry and detects overheating or a pace drop in real time.</li>
+   </ol>
+   <p class="small mute">Also required by 19:00: code written today in the team repo, a README the jury can run from without us, and a demo video of up to 2 minutes.</p>
+  </div>
+  <div>
+   <h3>Scoring</h3>
+   <div class="score">
+    <span>Working solution</span><div class="bar y" style="width:100%"></div><span class="pts">30</span>
+    <span>Technical quality</span><div class="bar" style="width:66.7%"></div><span class="pts">20</span>
+    <span>Claude Code use</span><div class="bar" style="width:66.7%"></div><span class="pts">20</span>
+    <span>Value</span><div class="bar" style="width:50%"></div><span class="pts">15</span>
+    <span>Demo video</span><div class="bar" style="width:50%"></div><span class="pts">15</span>
+   </div>
+   <p class="small" style="margin-top:14px"><b>What "working" means here:</b> the twin finds the 3 bottlenecks itself and its ₸ figures land within ±5% of sheet 5. That makes it the only case in this hackathon with an objective answer key.</p>
+  </div>
+ </div>
+</div>
+</section>
+
+<section class="band" id="data">
+<div class="in">
+ <h2>The data pack: one plant to get exactly right, two to prove we generalise</h2>
+ <div class="scroll">
+ <table class="stack">
+  <thead><tr><th>File</th><th>What's inside</th><th>What it tests</th></tr></thead>
+  <tbody>
+   <tr><td>Sheet 1 · Parameters</td><td>2 shifts × 8 h, 22 days; tariffs 40.19 / 14.50 ₸/kWh; 1 600 m²/day; price 4 200 ₸/m²; materials 1 850 ₸/m²; 16 staff, payroll 8 M ₸/month; 4 machines</td><td>Manual entry and unit economics</td></tr>
+   <tr><td>Sheet 2 · Shift log</td><td>44 shifts in Oct. 34 normal (16 m² defects); last 10 shifts: 790 m² made, 55.3 m² defects, note "press vibration, chipping". Engine hours rise 8 per shift to 485.</td><td>Excel import, anomaly detection</td></tr>
+   <tr><td>Sheet 3 · Metal workshop</td><td>Cutting / welding / painting: hours, downtime, tonnes, scrap kg, free-text downtime reasons ("waiting for crane", "partial load of chamber")</td><td>Import of a different format. No answer key.</td></tr>
+   <tr><td>Sheet 4 · Flour mill</td><td>Grain in, flour out, kWh. 1–2 and 4 Oct: 75% yield (on norm); 3 Oct: 74% yield and 90 kWh/t against an 82 norm.</td><td>Import plus benchmarks. No answer key.</td></tr>
+   <tr><td>Sheet 5 · Reference</td><td>The 3 losses with formulas, total and the 1.2 M ₸ repair risk</td><td>Our acceptance test</td></tr>
+   <tr><td>benchmarks_kz.json</td><td>Norms for 3 industries: defect %, kWh/unit, target OEE, service interval, salaries</td><td>AI advisor comparisons</td></tr>
+   <tr><td>2 passport PDFs</td><td>Vibropress: 30 kW, limits 80 °C / 4.5 mm/s, diagnostics at 480 h, defects reach 7–10% near service. Chamber: 360 kWh/cycle, "idle preheat not required", "night zone recommended", night move saves 60–64%.</td><td>OCR + LLM extraction</td></tr>
+   <tr><td>iot_emulator.py</td><td>POSTs vibropress JSON every N seconds; from tick 3 it sends 84–92 °C, 5.8–7.4 mm/s and 82–94 m²/h</td><td>Pro mode, tested by the jury themselves</td></tr>
+  </tbody>
+ </table>
+ </div>
+
+ <div class="g2" style="margin-top:28px">
+  <div>
+   <h3>Reference losses, checked by hand</h3>
+   <div class="scroll"><table>
+    <thead><tr><th>Loss</th><th>Formula</th><th class="r">₸ / month</th></tr></thead>
+    <tbody>
+     <tr><td>Excess defects</td><td>10 shifts × (55.3 − 2% × 790) m² × 1 850 ₸</td><td class="r num">730 750</td></tr>
+     <tr><td>Day-tariff curing</td><td>6 h × 22 × 60 kW × (40.19 − 14.50)</td><td class="r num">203 465</td></tr>
+     <tr><td>Idle preheat</td><td>1.5 h × 22 × 60 kW × 40.19</td><td class="r num">79 576</td></tr>
+     <tr class="sum"><td>Total</td><td>jury tolerance ±5%</td><td class="r num">1 013 791</td></tr>
+    </tbody>
+   </table></div>
+   <p class="small mute" style="margin-top:8px">That equals the margin on about 580 m² of tile (4 200 − 2 450 = 1 750 ₸/m²). If 7% defects continued for the whole month, sheet 5 puts the defect loss alone at 3 256 000 ₸.</p>
+  </div>
+  <div>
+   <h3>Traps other teams will fall into</h3>
+   <ul>
+    <li><b>Units:</b> defects are a fraction in Excel (0.07), percent in benchmarks and telemetry (7.0).</li>
+    <li><b>Base:</b> excess defects are counted on actual output (790), not plan (800), and valued at material cost, not sale price.</li>
+    <li><b>Scope:</b> the 1.2 M ₸ repair risk must <i>not</i> be added to monthly losses.</li>
+    <li><b>Thresholds</b> should come from the passport, not be hard-coded.</li>
+    <li><b>Formats:</b> the jury may upload each sheet as a separate .xlsx or .csv, and the log has formula cells (<code>=E4/D4</code>).</li>
+    <li><b>Timing:</b> at 8 engine hours a shift the press reaches 500 h in 2 shifts, meaning tomorrow.</li>
+   </ul>
+  </div>
+ </div>
+</div>
+</section>
+
+<section class="band con2" id="tariff">
+<div class="in">
+ <h2>Both curing cycles run on the expensive day tariff; one fits into the night zone</h2>
+ <p>Day zone 07:00–23:00 costs 40.19 ₸/kWh, night 23:00–07:00 costs 14.50. A 6-hour, 360 kWh cycle costs 14 468 ₸ by day and 5 220 ₸ by night. The cycle times below are illustrative; the data pack only says both run in the day zone.</p>
+ <div class="scroll"><div style="min-width:520px">
+  <div class="day" id="day"></div>
+  <div class="hrs" id="hrs"></div>
+ </div></div>
+ <div class="legend" style="margin-top:12px"><span><i class="z-d"></i>Day tariff</span><span><i class="z-n"></i>Night tariff</span><span><i class="s1"></i>Shift</span><span><i class="cyc"></i>Curing cycle today</span><span><i class="cyc2"></i>Proposed night cycle</span></div>
+</div>
+</section>
+
+<section class="band" id="market">
+<div class="in">
+ <h2>Who solves this today: real products exist, but they start with hardware and dollars</h2>
+ <p>Nobody has built exactly "a twin from Excel with no sensors" (our research found no such startup). Each piece exists separately, built for US/EU mid-market plants with budgets. That is the gap.</p>
+ <div class="ladder" style="margin:22px 0 30px" aria-label="Setup effort ladder">
+  <div class="rung"><div class="n">Today in KZ SMEs<span>Excel, paper journal, power bill</span></div><div class="b" style="width:8%">0 ₸</div></div>
+  <div class="rung us"><div class="n">QazTwin Lite (us)<span>Upload files, 15 min, no hardware</span></div><div class="b" style="width:16%">free tier</div></div>
+  <div class="rung"><div class="n">Clip-on sensors<span>Guidewheel: power sensors on each machine</span></div><div class="b" style="width:38%">sensors + subscription</div></div>
+  <div class="rung"><div class="n">Machine health<span>Augury: vibration, oil, thermal per asset</span></div><div class="b" style="width:58%">per-machine quote</div></div>
+  <div class="rung"><div class="n">Platforms + copilots<span>Tulip, MaintainX, Siemens Industrial Copilot</span></div><div class="b" style="width:78%">platform + integration</div></div>
+  <div class="rung"><div class="n">Classic digital twin<span>SCADA + MES + integrator</span></div><div class="b" style="width:100%">tens of millions ₸</div></div>
+ </div>
+ <div class="scroll">
+ <table class="stack">
+  <thead><tr><th>Company</th><th>What it does</th><th>Needs</th><th>Signal</th><th>What we take</th></tr></thead>
+  <tbody>
+   <tr><td><b>Guidewheel</b></td><td>Clip-on current sensors on power leads, OEE automatically, cellular so no IT work</td><td>Sensors per machine</td><td>$31M Series B (2024); 250+ plants</td><td>Machine state from power draw; OEE as the headline metric</td></tr>
+   <tr><td><b>Augury</b></td><td>AI machine health: vibration, oil, thermography, ultrasound diagnostics</td><td>Sensors + scoping call</td><td>Quote-only pricing</td><td>Alerts that say what is wrong, not just "red"</td></tr>
+   <tr><td><b>MachineMetrics</b></td><td>Machine monitoring + MES for discrete manufacturing</td><td>Machine connectivity</td><td>Mid-market focus</td><td>Downtime reasons as data</td></tr>
+   <tr><td><b>Tulip</b></td><td>No-code shop-floor apps with a built-in Frontline Copilot</td><td>Platform rollout</td><td>Reported $1.3B valuation</td><td>No-code onboarding; AI inside the workflow</td></tr>
+   <tr><td><b>MaintainX</b></td><td>Maintenance software (CMMS) with AI reporting</td><td>Team adoption</td><td>Its own survey: budget and cost top AI barriers</td><td>Service schedule by engine hours</td></tr>
+   <tr><td><b>Siemens Industrial Copilot</b></td><td>LLM copilots on top of TIA Portal, NX, Senseye</td><td>Siemens stack</td><td>Enterprise only</td><td>Engineer-level explanations in plain language</td></tr>
+   <tr><td><b>Invisible AI, Optifye.ai, Roboflow</b></td><td>Cameras count output, time cycles, flag jams</td><td>Cameras + edge compute</td><td>Optifye in YC W25</td><td>The Pro-mode camera story (RTSP)</td></tr>
+   <tr><td><b>Ndustrial, GridBeyond, C3 AI</b></td><td>Industrial energy: forecast load and prices, shift production off peak tariffs</td><td>Meters + schedule data</td><td>C3 case: steel maker, tariff-aware scheduling</td><td>Tariff-aware scheduling: our 203 465 ₸ finding</td></tr>
+   <tr><td><b>iFactory, Seqonis</b></td><td>Digital shift logbooks replacing paper journals</td><td>No sensors</td><td>Closest to "no hardware"</td><td>Start from the shift log</td></tr>
+  </tbody>
+ </table>
+ </div>
+ <p class="small mute" style="margin-top:10px">Market size claims for digital twins in 2026 range from about $26B to $42B depending on the publisher. Every report names upfront cost as the main barrier for small firms. Vendor numbers above are self-reported.</p>
+</div>
+</section>
+
+<section class="band con" id="kz">
+<div class="in g2">
+ <div>
+  <h2>In Kazakhstan, the state is digitising big plants, not small ones</h2>
+  <ul>
+   <li>Share of enterprises using automation rose from <b>12.9% (2022) to 19.2% (2024)</b>; the 2025 target was 23%.</li>
+   <li><b>Model digital factories</b> programme since 2018: 31 projects done, 14 in progress (end of 2024). Reported results: productivity +15–30%, defect losses −12%.</li>
+   <li>The AI-in-industry roadmap has <b>41 projects at 11 large enterprises</b> (2025–2026), plus an Industrial AI Acceleration programme since Oct 2025.</li>
+   <li>QazIndustry has reimbursed over <b>1.4 bn ₸</b> of digitalisation costs to companies.</li>
+  </ul>
+ </div>
+ <div>
+  <h3>Why this matters for our pitch</h3>
+  <p>Large plants get programmes, subsidies and integrators. The small concrete or metal shop gets nothing. A free Lite twin is the entry step, and its savings report becomes the evidence a plant needs to apply for co-financing for the Pro step.</p>
+  <h3 style="margin-top:18px">Your edge</h3>
+  <p>You have worked inside Mercedes-Benz and Efes Kazakhstan, so you know what OEE, shift handover and planned maintenance look like when done properly. Open the video with that: "At Mercedes this costs millions. Here is the version a 16-person plant can use today."</p>
+ </div>
+</div>
+</section>
+
+<section class="band" id="steal">
+<div class="in">
+ <h2>Borrow the proven ideas, then remove the hardware</h2>
+ <div class="g3">
+  <div class="card"><h3>From Guidewheel: OEE first</h3><p>Their entire pitch is one number per machine. We compute OEE = availability × performance × quality from the shift log, no sensors.</p></div>
+  <div class="card"><h3>From C3 / Ndustrial: tariff-aware scheduling</h3><p>They optimise against time-of-use prices with meters. We do it from the tariff sheet and the machine's kWh per cycle.</p></div>
+  <div class="card"><h3>From Augury: diagnosis, not alarms</h3><p>When telemetry trips a limit, explain the cause and its cost: "throughput 89 vs 105 m²/h, losing X ₸/hour, service due in 15 h".</p></div>
+  <div class="card"><h3>From MaintainX: service by engine hours</h3><p>Track hours per machine against the passport interval, warn at the diagnostic point (480 h), not at failure.</p></div>
+  <div class="card"><h3>From Tulip: AI inside the workflow</h3><p>Each recommendation has an "Apply" button that runs it in the What-If simulator, so the advice and the tool are one screen.</p></div>
+  <div class="card"><h3>From shift logbooks: start from paper</h3><p>Claude maps any Excel or CSV layout onto our model and asks only for what's missing, which is how sheets 3 and 4 pass.</p></div>
+ </div>
+</div>
+</section>
+
+<section class="band con2" id="ours">
+<div class="in">
+ <h2>Our version: agents read and advise, the code does the arithmetic</h2>
+ <div class="flow" style="margin:18px 0 24px">
+  <div><b>Documents</b><p>Excel/CSV log, passport PDFs, manual form</p></div>
+  <div class="ai"><b>Intake agent</b><p>Claude maps columns, extracts passport values with page quotes, asks for gaps</p></div>
+  <div><b>Twin + engine</b><p>Python formulas: losses, OEE, kWh/m², hours to service. Tested against sheet 5.</p></div>
+  <div class="ai"><b>Advisor agent</b><p>Calls the engine as tools, compares benchmarks, tests each fix in What-If</p></div>
+  <div><b>Live (Pro)</b><p>Emulator → webhook → passport limits → alarm with ₸ impact</p></div>
+ </div>
+ <div class="g2">
+  <div>
+   <h3>Seven ways we beat a "chatbot on Excel"</h3>
+   <ol>
+    <li><b>Every ₸ has a receipt.</b> Click a number to see its formula, inputs and source cell, plus a panel showing our 3 losses next to sheet 5.</li>
+    <li><b>Number guard.</b> Any figure in the AI's text that no tool produced is rejected and regenerated.</li>
+    <li><b>Any log layout.</b> The intake agent handles the metal workshop and the mill, and separate CSV files.</li>
+    <li><b>Passport → threshold → alarm.</b> Limits read from the PDF drive Pro mode.</li>
+    <li><b>Alarms in money.</b> Live losses per hour and hours left to service.</li>
+    <li><b>Apply → What-If.</b> One click shows new margin and break-even.</li>
+    <li><b>Director's plan.</b> A one-page plan ranked by ₸ saved, with a measured onboarding time.</li>
+   </ol>
+  </div>
+  <div>
+   <h3>What the advisor should say about this plant</h3>
+   <p class="card small">1. <b>Service the vibropress today.</b> It is at 485 h, past the 480 h diagnostic point, and defects are 7% against a 2% norm, which costs 730 750 ₸/month and risks a 1 200 000 ₸ repair.<br>2. <b>Move one curing cycle to 23:00.</b> Saves 203 465 ₸/month, matching the passport's 60–64% saving.<br>3. <b>Stop idle preheating.</b> The passport says it isn't needed on a continuous schedule. Saves 79 576 ₸/month.</p>
+   <p class="small mute">Written from the data pack and checked against sheet 5. In the product, every figure will come from a tool call.</p>
+  </div>
+ </div>
+</div>
+</section>
+
+<section class="band" id="plan">
+<div class="in g2">
+ <div>
+  <h2>Build order: the parts that need no API come first</h2>
+  <div class="scroll"><table>
+   <thead><tr><th>Block</th><th>Work</th><th>API</th></tr></thead>
+   <tbody>
+    <tr><td class="num">Hour 1</td><td>Skeleton, Excel import, sheet 5 as a failing test, calculation engine until it passes</td><td>no</td></tr>
+    <tr><td class="num">Hour 2</td><td>Portal: company, chain builder, dashboard, What-If sliders</td><td>no</td></tr>
+    <tr><td class="num">Hour 3</td><td>Pro mode: webhook, passport limits, live chain status</td><td>no</td></tr>
+    <tr><td class="num">Hour 3.5</td><td>Intake agent (passports, column mapping) and advisor with number guard</td><td>yes</td></tr>
+    <tr><td class="num">Last 45 min</td><td>README with run steps and Claude Code examples, video, final commit before 19:00</td><td>no</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+ <div>
+  <h3>Decisions to make now</h3>
+  <ul>
+   <li>Stack: FastAPI + a React page served by the same process, one run command for the jury.</li>
+   <li>Language of the UI: Russian first (the data is Russian), English labels in code.</li>
+   <li>Cut first if late: director's PDF, Kazakh UI, camera story. Never cut the reference check or the number guard.</li>
+  </ul>
+  <h3 style="margin-top:18px">For the README and video</h3>
+  <p>Keep a running log of where Claude Code helped and what we corrected, for example a unit mix-up caught by the sheet 5 test. Those become the 2–3 required examples.</p>
+ </div>
+</div>
+</section>
+
+<section class="band con2" id="sources">
+<div class="in">
+ <h2>Sources</h2>
+ <p class="small">Case data: <code>dataset/</code> folder and the Digital Twin Lite brief PDF in the team repo. Web sources:</p>
+ <ul class="src">
+  <li><a href="https://guidewheel.com/">Guidewheel</a> · <a href="https://www.iiotnewshub.com/news/articles/460472-guidewheel-having-raised-31m-scale-factoryops-continues-take.htm">$31M raise</a> · <a href="https://www.aveva.com/content/dam/aveva/connect-experience/documents/connect-ecosystem/Guidewheel_One_Pager.pdf.coredownload.inline.pdf">one-pager</a></li>
+  <li><a href="https://www.augury.com/lp/predictive-maintenance/">Augury</a> · <a href="https://www.cbinsights.com/compare/augury-systems-vs-machinemetrics">Augury vs MachineMetrics</a></li>
+  <li><a href="https://tulip.co/blog/ai-manufacturing-copilot/">Tulip copilot</a> · <a href="https://www.getmaintainx.com/newsroom/san-francisco-startup-maintainx-raises-50-million-to-bring-a-i-to-industrial-operations">MaintainX</a> · <a href="https://fast.io/resources/best-ai-for-manufacturing-2026/">AI tools for manufacturing 2026</a> · <a href="https://www.cbinsights.com/research/industrial-ai-agents-copilots-market-map">CB Insights copilots map</a></li>
+  <li><a href="https://techcrunch.com/2022/09/28/invisible-ai-raises-15m-to-stick-worker-monitoring-cameras-in-factories">Invisible AI</a> · <a href="https://www.mindstick.com/startup/6477/optifye-ai-how-ai-cameras-are-transforming-manufacturing-operations">Optifye.ai</a> · <a href="https://blog.roboflow.com/production-line-monitoring-camera-ai/">Roboflow line monitoring</a></li>
+  <li><a href="https://new.abb.com/news/detail/124213/ai-powered-energy-management-helps-industries-outrun">ABB + Ndustrial</a> · <a href="https://www.microsoft.com/en/customers/story/27136-gridbeyond-azure">GridBeyond</a> · <a href="https://c3.ai/wp-content/uploads/2024/07/C3-AI-Case-Study-Steel-Manufacturer-Enery-Management.pdf">C3 AI steel case</a></li>
+  <li><a href="https://ifactoryapp.com/shift-logbook/beginners-guide-digital-shift-logbook">iFactory shift logbook</a> · <a href="https://www.eschbach.com/en/topics/artificial-intelligence.php">Seqonis</a></li>
+  <li><a href="https://www.gminsights.com/industry-analysis/digital-twin-market">GMI digital twin market</a> · <a href="https://www.fortunebusinessinsights.com/digital-twinmarket-106246">Fortune Business Insights</a> · <a href="https://www.marketsandmarkets.com/Market-Reports/digital-twin-manufacturing-market-192815961.html">MarketsandMarkets</a></li>
+  <li><a href="https://kazpravda.kz/n/modelnye-tsifrovye-fabriki-realizuetsya-45-promyshlennyh-proektov/">Model digital factories (Kazpravda)</a> · <a href="https://www.gov.kz/memleket/entities/mps/press/news/details/1154511?lang=ru">AI roadmap in industry (gov.kz)</a> · <a href="https://kapital.kz/tehnology/118299/qazindustry-rasshirit-spisok-model-nykh-tsifrovykh-fabrik.html">QazIndustry (Kapital)</a></li>
+  <li><a href="https://www.auckland.ac.nz/en/business/our-research/research-institutes-centres/centre-supply-chain-management/past-events/supply-chain-link/may-2026/democratising-ai-powered-digital-twin-adoption-in-manufacturing-.html">Democratising DT adoption (Auckland)</a> · <a href="https://www.ifm.eng.cam.ac.uk/uploads/Pitch_In_Case_Study_Low_Cost_Technologies.pdf">Cambridge low-cost tech</a></li>
+ </ul>
+ <footer>Prepared for the team on 2 December 2026, Claude Code Build Day.</footer>
+</div>
+</section>
+
+<script>
+{
+ const day=document.getElementById('day'),hrs=document.getElementById('hrs');
+ const night=h=>h>=23||h<7;
+ const rows=[
+  ['Tariff',h=>night(h)?'z-n':'z-d'],
+  ['Shifts',h=>h>=8?'s1':''],
+  ['Today',h=>(h>=8&&h<14)||(h>=16&&h<22)?'cyc':''],
+  ['Proposed',h=>(h>=8&&h<14)?'cyc':(h>=23||h<5)?'cyc2':'']
+ ];
+ day.innerHTML=rows.map(([n,f])=>'<span class="lab">'+n+'</span>'+Array.from({length:24},(_,h)=>'<span class="h '+f(h)+'" title="'+String(h).padStart(2,'0')+':00"></span>').join('')).join('');
+ hrs.innerHTML='<span></span>'+Array.from({length:24},(_,h)=>'<span>'+(h%3===0?String(h).padStart(2,'0'):'')+'</span>').join('');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QazTwin Lite</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#welcome">QazTwin Lite</a>
+  <nav id="nav" aria-label="Main">
+    <a href="#floor" data-tab="floor">Shop floor</a>
+    <a href="#plant" data-tab="plant">Setup &amp; data</a>
+    <a href="#losses" data-tab="losses">Money lost</a>
+    <a href="#whatif" data-tab="whatif">Scenarios</a>
+    <a href="#live" data-tab="live">Sensors</a>
+    <a href="#advisor" data-tab="advisor">Assistant</a>
+  </nav>
+  <div class="top-right">
+    <label class="cs-l" for="companySelect">Plant</label>
+    <select id="companySelect"></select>
+    <button class="btn" id="newCompanyBtn" type="button">New company</button>
+  </div>
+</header>
+
+<main id="main">
+  <section id="lossHead" aria-live="polite"></section>
+  <section id="twin" aria-label="Production line" hidden>
+    <div class="twin-head">
+      <h2 id="lineTitle">Line</h2>
+      <p id="lineState" class="muted num"></p>
+    </div>
+    <div class="scroll"><canvas id="line" height="172" role="img" aria-label="Production line: blocks move at the scenario pace, drops mark money lost at a stage"></canvas></div>
+    <p class="legend"><span><i class="sw sw-block"></i>Product</span><span><i class="sw sw-loss"></i>Defect</span><span><i class="sw sw-drop"></i>Money lost per month</span></p>
+  </section>
+
+  <section id="view-welcome" class="view" aria-label="Welcome"></section>
+  <section id="view-floor" class="view" aria-label="Shop floor in 3D">
+    <div id="floor3d" tabindex="0">
+      <div class="f3-canvas"></div>
+      <div class="f3-labels"></div>
+      <div class="f3-bar">
+        <button type="button" class="btn" data-f3="overview">Whole floor</button>
+        <button type="button" class="btn primary" data-f3="bottleneck">Go to the problem</button>
+        <button type="button" class="btn" data-f3="plan">Maintenance plan</button>
+        <span class="f3-help">Drag to turn · right-drag to move · scroll to zoom · W A S D to walk · click a machine</span>
+      </div>
+      <div class="f3-key"><span><i class="f3-dot ok"></i>Running normally</span><span><i class="f3-dot lossy"></i>Losing money</span><span><i class="f3-dot bad"></i>Bottleneck or alarm</span><span><i class="f3-dot coin">₸</i>Money lost</span><span><i class="f3-dot defect"></i>Defect</span></div>
+      <div class="f3-trends" aria-label="Trends from the shift log"></div>
+      <p class="f3-demo" hidden>Example plant. Six example plants in five industries are in the <b>Plant</b> list at the top right; <button type="button" class="link" data-f3="newco">create your own</button> to upload your files.</p>
+      <aside class="f3-panel" hidden aria-live="polite"></aside>
+      <form class="f3-cmd" autocomplete="off">
+        <div class="f3-cmd-out" hidden aria-live="polite"></div>
+        <div class="f3-cmd-row">
+          <label class="sr" for="f3Cmd">Change the plant</label>
+          <input id="f3Cmd" type="text" maxlength="300" placeholder="Change the plant: “add a packaging line”, “replace the mixer with 20 m³/h”, “work 3 shifts”, “output +15%”">
+          <button class="btn primary" type="submit">Try it</button>
+        </div>
+      </form>
+      <p class="f3-empty muted" hidden>No stages yet. Add the chain on the Plant screen.</p>
+    </div>
+  </section>
+  <section id="view-plant" class="view" aria-labelledby="h-plant"><p class="muted">Loading…</p></section>
+  <section id="view-losses" class="view active"><p class="muted">Loading…</p></section>
+  <section id="view-whatif" class="view"></section>
+  <section id="view-live" class="view"></section>
+  <section id="view-advisor" class="view"></section>
+</main>
+
+<footer>
+  <span>Every amount is computed by the engine from your files, never by the language model.</span>
+  <span id="aiMode"></span>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlgTitle"><div id="dlgBody"></div><form method="dialog"><button class="btn">Close</button></form></dialog>
+<div id="tip" role="tooltip" hidden></div>
+<div id="toast" role="status" hidden></div>
+<script src="/static/app.js"></script>
+<script type="module" src="/static/floor3d.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Install
+        run: uv sync --group dev --python ${{ matrix.python }}
+      - name: Lint
+        run: uvx ruff check qaztwin tests
+      - name: Tests (reference answer, API, security cases, Claude path with a fake client)
+        run: uv run pytest -q

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QazTwin Decisions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE a one-page decision sheet, read in three minutes
+   IDEA a shift handover board: what is done, what is next, six switches to set
+   PICTURE the build timeline to 19:00 as a full-width bar with "now" marked
+   COLOUR white, black, concrete #d8d8d4, safety yellow #ffe600 marks the recommended choice
+   TYPE Hanken Grotesk 800 + Hanken Grotesk
+   LAYOUT idea and status across the top, timeline bar under it, six decision cards, then facts */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111110,#efeee9);--mute:light-dark(#55544f,#a9a79f);--con:light-dark(#d8d8d4,#2c2c2a);--con2:light-dark(#efeee9,#232321);--rule:light-dark(#c9c8c2,#3d3d3a);--yel:#ffe600;--grn:light-dark(#2f7d4f,#6fcf97);--red:light-dark(#d6372b,#ff6b5e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.con{background:var(--con)}
+.con2{background:var(--con2)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.6vw,48px);font-weight:800;max-width:24ch}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin-bottom:14px}
+h3{font-size:18px;font-weight:700;margin:0 0 6px}
+p{margin:0 0 10px;max-width:70ch}
+.lead{font-size:18px;max-width:60ch;margin-top:14px}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.g2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+ul{margin:0;padding-left:20px}
+li{margin:3px 0}
+.done li::marker{content:"✓  ";color:var(--grn);font-weight:800}
+.todo li::marker{content:"○  "}
+.tl{display:grid;grid-template-columns:40fr 45fr 30fr 20fr 20fr;margin-top:22px;border:2px solid var(--ink)}
+.tl div{padding:10px 12px;border-right:2px solid var(--ink);font-size:14px;background:var(--bg)}
+.tl div:last-child{border-right:0}
+.tl b{display:block;font-size:15px}
+.tl .t{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tl div:first-child{background:var(--yel);color:#111}
+.card{background:var(--bg);border:2px solid var(--ink);padding:16px;display:flex;flex-direction:column;gap:8px}
+.card .n{font-size:13px;font-weight:700;color:var(--mute)}
+.opt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:15px;align-items:baseline}
+.opt .k{font-weight:800}
+.opt .rec{background:var(--yel);color:#111;padding:1px 6px}
+.say{margin-top:auto;font-size:14px;color:var(--mute)}
+code{font-size:14px;background:var(--con2);padding:1px 5px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink)}
+td.r{text-align:right}
+.go{font-size:clamp(20px,2.6vw,28px);font-weight:800;border-left:6px solid var(--yel);padding-left:14px;max-width:40ch}
+@media(max-width:900px){.g2{grid-template-columns:1fr}.g3{grid-template-columns:1fr 1fr}.tl{grid-template-columns:1fr 1fr}.tl div{border-bottom:2px solid var(--ink)}}
+@media(max-width:600px){.g3,.tl{grid-template-columns:1fr}.tl div{border-right:0}table{font-size:13px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:700;flex:none;max-width:42%}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="in">
+ <div class="g2">
+  <div>
+   <h1>Six decisions, then we build until 19:00</h1>
+   <p class="lead"><b>QazTwin Lite</b> answers the questions a $100k digital twin answers, from a small plant's own Excel and equipment passports, in tenge. Lite is free and works from files. Pro is paid and adds live data, with integration designed to be the easy part.</p>
+  </div>
+  <div>
+   <h3>Built and tested</h3>
+   <ul class="done small">
+    <li>Calculation engine, 9 tests: the three losses equal the answer key (730 750 / 203 465 / 79 576 ₸)</li>
+    <li>OEE, bottleneck, engine hours, What-If, best-plan search, "buy a second press?"</li>
+    <li>Import of Excel and CSV; passports read from PDF without an API key</li>
+    <li>Live-data module: alarms in ₸/hour, device profiles</li>
+    <li>22 research reports saved in <code>docs/research/</code></li>
+   </ul>
+   <h3 style="margin-top:12px">Not built yet</h3>
+   <ul class="todo small"><li>Web server and screens</li><li>AI layer (advisor, document reading)</li><li>README and the 2-minute video</li></ul>
+  </div>
+ </div>
+ <div class="tl" aria-label="Timeline to 19:00">
+  <div><span class="t">16:25–17:05</span><b>Server + first screens</b>company, chain, losses</div>
+  <div><span class="t">17:05–17:50</span><b>Extras</b>receipts, animated line, What-If, best plan</div>
+  <div><span class="t">17:50–18:20</span><b>Live + AI</b>alarms, device connect, advisor</div>
+  <div><span class="t">18:20–18:40</span><b>Check + README</b>full verification</div>
+  <div><span class="t">18:40–18:58</span><b>Video + commit</b>hard stop 19:00</div>
+ </div>
+</div>
+</header>
+
+<section class="band con">
+<div class="in">
+ <h2>Your six decisions (yellow = my recommendation)</h2>
+ <div class="g3">
+  <div class="card"><span class="n">Decision 1</span><h3>How much to build</h3>
+   <div class="opt"><span class="k rec">A</span><span>Mandatory features + 4 extras: receipts on every number, animated line, best-plan button, morning message</span>
+   <span class="k">B</span><span>Mandatory only. Safest, least memorable.</span>
+   <span class="k">C</span><span>Everything, including "buy a second press?". Risk of nothing polished.</span></div>
+   <p class="say">Mandatory = portal, editable chain, exact maths, AI advice, What-If, live alarm.</p></div>
+  <div class="card"><span class="n">Decision 2</span><h3>Integration (your Efes lesson)</h3>
+   <div class="opt"><span class="k rec">A</span><span>"Connect a device" screen: paste one sample message, fields get mapped, you confirm. 3 ready profiles. Security statement in README. ~25 min.</span>
+   <span class="k">B</span><span>Security statement in README only. ~5 min.</span></div>
+   <p class="say">Plants mostly run Chinese controllers that speak Modbus; the safe pattern is read-only and outbound-only.</p></div>
+  <div class="card"><span class="n">Decision 3</span><h3>The line on screen</h3>
+   <div class="opt"><span class="k rec">A</span><span>Simple 2D animation: blocks move at real pace, money drips from losing nodes, a node pulses red on alarm. ~40 min.</span>
+   <span class="k">B</span><span>Static diagram. Saves 30 min.</span></div>
+   <p class="say">Generated video (Higgsfield, Veo) cannot be tied to plant data, so it is not used in the app.</p></div>
+  <div class="card"><span class="n">Decision 4</span><h3>Photo of a paper journal or machine screen</h3>
+   <div class="opt"><span class="k rec">A</span><span>Only if everything else is done by 18:15</span>
+   <span class="k">B</span><span>Skip</span>
+   <span class="k">C</span><span>Build it early. Strong wow, but it needs the API key and costs ~40 min.</span></div>
+   <p class="say">Claude reads the values from the picture; nothing is connected to the plant.</p></div>
+  <div class="card"><span class="n">Decision 5</span><h3>Interface language</h3>
+   <div class="opt"><span class="k rec">A</span><span>Russian interface, English README</span>
+   <span class="k">B</span><span>English interface</span></div>
+   <p class="say">The data pack and the jury are Russian-speaking.</p></div>
+  <div class="card"><span class="n">Decision 6</span><h3>Video voice</h3>
+   <div class="opt"><span class="k rec">A</span><span>You narrate, opening with Mercedes-Benz and Efes</span>
+   <span class="k">B</span><span>Captions only</span></div>
+   <p class="say">Your plant experience is our best argument for the "value" points.</p></div>
+ </div>
+ <p class="go" style="margin-top:24px">Reply "go" to accept all yellow options, or send changes like "1B, 3B".</p>
+</div>
+</section>
+
+<section class="band">
+<div class="in g2">
+ <div>
+  <h2>What the research says, in one table</h2>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Question</th><th>Answer</th></tr></thead>
+   <tbody>
+    <tr><td>Who is the customer?</td><td>Owner-run plants of 10–100 people: building materials, food and flour, metal. About 23 000 manufacturers in Kazakhstan, about 2 800 fit us (estimate).</td></tr>
+    <tr><td>Will they pay?</td><td>Evidence supports 15–45 k ₸/month. 39 k is 3.9 % of the reference plant's 1 M ₸ monthly loss.</td></tr>
+    <tr><td>Biggest risk</td><td>Owners must trust numbers from their own messy Excel and keep uploading. Hence receipts and the morning message.</td></tr>
+    <tr><td>Competitors</td><td>All start with sensors at $15–50k a year and stop at an OEE percentage. None found builds a twin from documents.</td></tr>
+    <tr><td>What $100k twins sell</td><td>Mostly predictive maintenance, which needs sensors. Bottleneck, purchase payback and plan optimisation work from logs: our ground.</td></tr>
+    <tr><td>What judges punish</td><td>Not running end to end, numbers off the answer key, a README that does not start, vague claims about Claude.</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+ <div>
+  <h2>Integration ladder</h2>
+  <div class="scroll"><table>
+   <thead><tr><th>Step</th><th>How data gets in</th><th>Plant network</th></tr></thead>
+   <tbody>
+    <tr><td>0</td><td>Files: Excel, PDF, 1C export, bill</td><td>untouched</td></tr>
+    <tr><td>1</td><td>Phone photo of a screen or meter</td><td>untouched</td></tr>
+    <tr><td>2</td><td>Clip-on current sensors, own 4G</td><td>untouched</td></tr>
+    <tr><td>3</td><td>Read-only Modbus box with ready profiles</td><td>outbound only</td></tr>
+    <tr><td>4</td><td>OPC UA, MQTT, 1C</td><td>outbound only</td></tr>
+   </tbody>
+  </table></div>
+  <p class="small mute" style="margin-top:10px">Security rules: the plant pushes data to us, nothing connects in; read-only, no commands to machines; only summary numbers leave the site; hosting in Kazakhstan or on site. Device register addresses in the research are illustrative and must be checked against each manual.</p>
+ </div>
+</div>
+</section>
+</body>
+</html>

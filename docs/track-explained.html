@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QazTwin Track Explained</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE a team briefing read once before building: plain words, every number checked
+   IDEA a plant's shift board on concrete: the line, the money leaking out, the staircase from paper to sensors
+   PICTURE a 5-step maturity staircase (paper → Excel → Lite twin → Pro twin → closed loop) with "we build here"
+   COLOUR white, black ink, concrete #d8d8d4 planes, safety yellow #ffe600 for "us", leak red #d6372b
+   TYPE Hanken Grotesk 800 titles + Hanken Grotesk text
+   LAYOUT title + one-sentence answer across the top, staircase full width beneath; bands below; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111110,#efeee9);--mute:light-dark(#55544f,#a9a79f);--con:light-dark(#d8d8d4,#2c2c2a);--con2:light-dark(#efeee9,#232321);--rule:light-dark(#c9c8c2,#3d3d3a);--yel:#ffe600;--red:light-dark(#d6372b,#ff6b5e);--grn:light-dark(#2f7d4f,#6fcf97)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.con{background:var(--con)}
+.con2{background:var(--con2)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800;max-width:22ch}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:800;margin-bottom:14px;max-width:30ch}
+h3{font-size:19px;font-weight:700;margin:0 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:inherit;text-underline-offset:3px}
+.lead{font-size:18px;max-width:64ch}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+code{font-size:14px;overflow-wrap:anywhere}
+nav.scroll{display:flex;gap:4px 18px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--rule);background:var(--bg);font-size:15px;font-weight:500}
+nav.scroll a{flex:none;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{text-decoration:underline}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.answer{border-left:6px solid var(--yel);padding:4px 0 4px 16px;margin:18px 0 28px;font-size:19px;max-width:70ch}
+.stairs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;gap:6px}
+.step{background:var(--con);padding:14px 14px 16px;display:flex;flex-direction:column;justify-content:flex-start;gap:4px;border-top:4px solid var(--ink)}
+.step b{font-size:17px;line-height:1.2}
+.step .lv{font-size:13px;font-weight:700;color:var(--mute)}
+.step span{font-size:14px}
+.step.us{background:var(--yel);color:#111}
+.step.us .lv{color:#333}
+.step.road{background:var(--con2);border-top-style:dashed}
+.s1{height:120px}.s2{height:160px}.s3{height:215px}.s4{height:265px}.s5{height:310px}
+.marks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px;font-size:14px;font-weight:600}
+.marks .w{grid-column:3 / span 2;border-top:3px solid var(--ink);padding-top:6px}
+.marks .r{grid-column:5;border-top:3px dashed var(--mute);padding-top:6px;color:var(--mute)}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--bg);border:1px solid var(--rule);padding:16px}
+.con .card{border-color:transparent}
+ul,ol{margin:0 0 12px;padding-left:20px}
+li{margin:4px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule)}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+td.r,th.r{text-align:right}
+tr.sum td{font-weight:800;border-top:2px solid var(--ink)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border:1px solid currentColor;white-space:nowrap}
+.y{background:var(--yel);color:#111;border-color:#111}
+.line{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:18px 0 6px}
+.node{border:2px solid var(--ink);background:var(--bg);padding:10px;min-height:96px;box-shadow:5px 5px 0 var(--rule)}
+.node b{display:block;font-size:15px;line-height:1.2}
+.node span{font-size:13px;color:var(--mute)}
+.node.end{background:var(--con2);border-style:dashed;box-shadow:none}
+.node.bott{outline:3px solid var(--yel);outline-offset:2px}
+.leak{margin-top:8px;font-weight:800;color:var(--red);font-size:15px}
+.score{display:grid;grid-template-columns:minmax(9em,12em) minmax(0,1fr) 3em;gap:8px 14px;align-items:center;font-size:15px}
+.score .bar{height:18px;background:var(--ink)}
+.score .bar.y{background:var(--yel);outline:2px solid var(--ink);outline-offset:-2px}
+.score .pts{text-align:right;font-weight:700}
+.screens{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.scr{border:2px solid var(--ink);background:var(--bg);display:flex;flex-direction:column}
+.scr .bar{background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;padding:6px 10px}
+.scr .body{padding:10px;font-size:14px}
+.scr .body ul{padding-left:16px;margin:0}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.flow div{border:2px solid var(--ink);margin-right:-2px;padding:12px;background:var(--bg)}
+.flow .ai{background:var(--yel);color:#111}
+.flow b{display:block;font-size:15px;margin-bottom:4px}
+.flow p{font-size:14px;margin:0}
+.q{border-top:2px solid var(--ink);padding:14px 0 6px}
+.q h3{font-size:18px}
+.q .rec{font-size:15px}
+.q .rec b{background:var(--yel);color:#111;padding:0 6px}
+.time{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:6px 16px;font-size:15px}
+.time .t{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.src li{font-size:14px;overflow-wrap:anywhere}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.g3{grid-template-columns:1fr 1fr}.screens{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr 1fr}.flow div{margin:0 -2px -2px 0}.line{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){
+.stairs,.marks{grid-template-columns:1fr}.step{height:auto!important}.marks .w,.marks .r{grid-column:auto}
+.g2,.g3,.screens,.flow,.line{grid-template-columns:1fr}
+.score{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2.6em}
+table{font-size:13px}th,td{padding:6px 6px 6px 0}
+.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:700;flex:none;max-width:42%}
+}
+@media(prefers-reduced-motion:no-preference){.step.us{animation:rise .8s ease-out both}@keyframes rise{from{transform:translateY(16px);opacity:.4}to{transform:none;opacity:1}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="in">
+ <h1>The track in one picture: move a small plant one step up from Excel, and show it the money it loses</h1>
+ <p class="answer"><b>Digital Twin Lite</b>, explained from zero. Small Kazakh factories run on Excel and paper. We build a web app that turns their own files into a working model of the plant. It finds losses in tenge, proves every number, lets the director test changes, and later accepts live sensor data.</p>
+ <div class="stairs" aria-label="Maturity staircase from paper to closed loop">
+  <div class="step s1"><span class="lv">Level 0</span><b>Paper journal</b><span>Shift master writes by hand. Nothing is calculated.</span></div>
+  <div class="step s2"><span class="lv">Level 1</span><b>Excel</b><span>Numbers are typed in, but nobody adds up the losses. AstanaBetonProm is here today.</span></div>
+  <div class="step s3 us"><span class="lv">Level 2 · Lite (free)</span><b>Digital model</b><span>Machines, flows, costs and formulas. Losses in ₸, What-If. Data still entered by people.</span></div>
+  <div class="step s4 us"><span class="lv">Level 3 · Pro (paid)</span><b>Digital shadow</b><span>Sensors stream data automatically. Live alarms explained in ₸.</span></div>
+  <div class="step s5 road"><span class="lv">Level 4 · roadmap</span><b>Full digital twin</b><span>The system writes back: schedules, setpoints. Big plants only today.</span></div>
+ </div>
+ <div class="marks"><span class="w">What we build today: levels 2 and 3</span><span class="r">Roadmap, stated honestly</span></div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+ <a href="#track">The track</a><a href="#plant">The test plant</a><a href="#words">Key words</a><a href="#market">Market</a><a href="#solution">Our solution</a><a href="#different">How we win</a><a href="#business">Business</a><a href="#traps">Traps</a><a href="#plan">Plan</a><a href="#brainstorm">Brainstorm</a><a href="#sources">Sources</a>
+</nav>
+
+<section class="band con" id="track">
+<div class="in g2">
+ <div>
+  <h2>What the organizers are asking for, in plain words</h2>
+  <p><b>Who it's for:</b> the director or process engineer of a small plant (concrete products, metalworking, food, chemicals, packaging). They have no sensors, no MES (shop-floor software), no budget for a "real" digital twin.</p>
+  <p><b>The job:</b> in about 15 minutes they describe the plant and upload what they have: Excel shift log, PDF equipment passports, power bill. The app must:</p>
+  <ol>
+   <li>draw the production chain (raw materials → machines → warehouse);</li>
+   <li>calculate cost per unit, kWh per m², OEE (equipment effectiveness) and engine hours <b>with exact formulas, not AI</b>;</li>
+   <li>let AI read documents and write clear advice, e.g. "move one curing cycle to night, save 203 000 ₸/month";</li>
+   <li>offer a What-If simulator: sliders that recalculate profit in ₸;</li>
+   <li>switch a machine from manual data to a live sensor stream (Pro). The jury tests this with their own <code>iot_emulator.py</code>.</li>
+  </ol>
+ </div>
+ <div>
+  <h3>Entry checklist: miss one and we are not scored</h3>
+  <ul>
+   <li>Web portal + company account + chain builder with 3–5 stages</li>
+   <li>Hybrid logic: deterministic maths + LLM for documents, anomalies, advice</li>
+   <li>What-If with ≥ 3 parameters and profit in ₸</li>
+   <li>Lite → Pro: an endpoint or button that receives a live stream and detects overheating or a pace drop</li>
+  </ul>
+  <h3 style="margin-top:18px">How points are given</h3>
+  <div class="score">
+   <span>Working solution</span><div class="bar y" style="width:100%"></div><span class="pts">30</span>
+   <span>Technical quality</span><div class="bar" style="width:66.7%"></div><span class="pts">20</span>
+   <span>Claude Code use</span><div class="bar" style="width:66.7%"></div><span class="pts">20</span>
+   <span>Value</span><div class="bar" style="width:50%"></div><span class="pts">15</span>
+   <span>Demo video</span><div class="bar" style="width:50%"></div><span class="pts">15</span>
+  </div>
+  <p class="small" style="margin-top:12px">The jury works alone: clones the repo, follows the README, uploads the organizers' data, runs the emulator. No pitch. Deadline <b>19:00 today</b>, video ≤ 2 min.</p>
+ </div>
+</div>
+</section>
+
+<section class="band" id="plant">
+<div class="in">
+ <h2>The test plant: AstanaBetonProm loses 1 013 791 ₸ a month in three places</h2>
+ <p>A paving-tile plant, 16 people, 2 shifts × 8 h, 22 days a month. The jury checks that our app finds these three losses <b>on its own</b> and lands within ±5% of the answer key (data pack sheet 5).</p>
+ <div class="line">
+  <div class="node end"><b>Raw materials</b><span>cement, sand, pigment · 1 850 ₸/m²</span></div>
+  <div class="node"><b>1. Batching unit</b><span>45 kW · 15 m³/h</span></div>
+  <div class="node bott"><b>2. Vibropress</b><span>30 kW · 120 m²/h · bottleneck, 83% loaded</span><div class="leak num">730 750 ₸ defects</div></div>
+  <div class="node"><b>3. Steam chamber</b><span>60 kW · 2 × 6 h cycles</span><div class="leak num">203 465 ₸ tariff</div><div class="leak num">79 576 ₸ idle heat</div></div>
+  <div class="node"><b>4. Packaging</b><span>5 kW wrapper</span></div>
+  <div class="node end"><b>Warehouse</b><span>sold at 4 200 ₸/m²</span></div>
+ </div>
+ <div class="g2" style="margin-top:26px">
+  <div>
+   <h3>The three losses, checked by hand and by a separate agent</h3>
+   <div class="scroll"><table>
+    <thead><tr><th>Loss</th><th>Why</th><th class="r">₸ / month</th></tr></thead>
+    <tbody>
+     <tr><td>Excess defects</td><td>26–30 Oct: 7% defects instead of 2%. 10 shifts × 39.5 m² × 1 850 ₸ materials</td><td class="r num">730 750</td></tr>
+     <tr><td>Day tariff</td><td>Both curing cycles run at 40.19 ₸/kWh. One 6 h cycle fits the night zone (14.50)</td><td class="r num">203 465</td></tr>
+     <tr><td>Idle preheat</td><td>1.5 h/day at 60 kW producing nothing. The chamber passport says it isn't needed</td><td class="r num">79 576</td></tr>
+     <tr class="sum"><td>Total</td><td>answer key, ±5%</td><td class="r num">1 013 791</td></tr>
+    </tbody>
+   </table></div>
+   <p class="small mute">Separate: one-off 1 200 000 ₸ repair if the press misses service. It is a risk, so it does not go into monthly losses.</p>
+  </div>
+  <div>
+   <h3>What else the twin should show</h3>
+   <div class="scroll"><table class="stack">
+    <thead><tr><th>Metric</th><th class="r">Value</th><th>Note</th></tr></thead>
+    <tbody>
+     <tr><td>Output / good</td><td class="r num">35 100 / 34 003 m²</td><td>1 097 m² defects (3.1%)</td></tr>
+     <tr><td>Energy</td><td class="r num">1.21 kWh/m²</td><td>benchmark 1.2, close to norm</td></tr>
+     <tr><td>Electricity bill</td><td class="r num">≈ 1.67 M ₸</td><td>avg 39.3 ₸/kWh</td></tr>
+     <tr><td>Press OEE, month</td><td class="r num">80.5%</td><td>target 78%</td></tr>
+     <tr><td>Press OEE, bad week</td><td class="r num">76.5%</td><td>below target: quality fell to 93%</td></tr>
+     <tr><td>Engine hours</td><td class="r num">485 of 500</td><td>480 h diagnostic already missed; 500 h on the next working day</td></tr>
+     <tr><td>Live alarm cost</td><td class="r num">≈ 130 000 ₸/h</td><td>throughput 119 → 88 m²/h × 4 200 ₸ of sales (assumption)</td></tr>
+    </tbody>
+   </table></div>
+   <p class="small mute">The OEE figures assume no downtime, since the log has none. The alarm cost is gross sales at risk.</p>
+  </div>
+ </div>
+ <div class="g2" style="margin-top:22px">
+  <div class="card"><h3>Plant 2: metal workshop (no answer key)</h3><p class="small">Downtime 12 h in 2 days, and 54% of it is in painting: the chamber runs half-empty and waits for welding. Welding post 2 overheats. Scrap in cutting and welding is above the 1.5% norm. The jury uses it to check that our import isn't hard-coded.</p></div>
+  <div class="card"><h3>Plant 3: flour mill (no answer key)</h3><p class="small">3 October is the bad day: yield 74% against a 75% norm, and 90 kWh/t against 82. Typical causes are roll wear or grain moisture. Prices aren't given, so the user types them in.</p></div>
+ </div>
+</div>
+</section>
+
+<section class="band con2" id="words">
+<div class="in">
+ <h2>Six words you need for this track</h2>
+ <div class="g3">
+  <div class="card"><h3>Digital model, shadow, twin</h3><p class="small">A <b>model</b> is fed by hand. A <b>shadow</b> is fed automatically by sensors. A <b>twin</b> also acts back on the plant. Lite is a model and Pro is a shadow. We say that openly; it builds trust.</p></div>
+  <div class="card"><h3>OEE</h3><p class="small">Equipment effectiveness = availability × performance × quality. World class is about 85% and a typical plant about 60%. The benchmark for concrete products is 78%.</p></div>
+  <div class="card"><h3>Bottleneck</h3><p class="small">The slowest step sets the output of the whole plant. Here it is the vibropress. Speeding up any other step gains nothing, and the What-If must respect that.</p></div>
+  <div class="card"><h3>Six big losses</h3><p class="small">TPM's list: breakdowns, setups, small stops, slow speed, defects, start-up. Defects are a quality loss. Idle heat is an energy loss. The tariff is an energy-cost loss, a separate category from OEE.</p></div>
+  <div class="card"><h3>Tariff zones</h3><p class="small">Day 07–23 at 40.19 ₸/kWh, night 23–07 at 14.50. Not every Kazakh city offers zones to businesses (Almaty equalised them in 2018), so tariffs must be editable.</p></div>
+  <div class="card"><h3>Engine hours</h3><p class="small">How long a machine has worked. Service is due every 500 h. The press passport warns that defects rise to 7–10% in the last 100 h before service, which matches the log exactly.</p></div>
+ </div>
+</div>
+</section>
+
+<section class="band" id="market">
+<div class="in">
+ <h2>Everyone else starts with hardware and $15–50k a year, and stops at an OEE percentage</h2>
+ <div class="scroll">
+ <table class="stack">
+  <thead><tr><th>Product</th><th>Needs</th><th>Price</th><th>Shows</th><th>We borrow</th></tr></thead>
+  <tbody>
+   <tr><td><b>Guidewheel</b></td><td>Clip-on current sensors</td><td>from ~$25k/yr (vendor)</td><td>Running/idle/down, OEE, phone alerts</td><td>Machine state from power; alerts to the right person</td></tr>
+   <tr><td><b>MachineMetrics</b></td><td>Machine connection</td><td>quote</td><td>Status-coloured tiles, goal vs actual ring, downtime Pareto</td><td>Tile header coloured by status; "where you should be by now"</td></tr>
+   <tr><td><b>Amper</b></td><td>Plug-in IoT</td><td>~$30–50k/yr (G2)</td><td>OEE, scheduling</td><td>Tiers by plant size</td></tr>
+   <tr><td><b>Evocon</b></td><td>Sensors</td><td>~€159–209 per machine per month</td><td>Shift view, simple reason lists</td><td>Short reason lists; reviewers hate rigid reports</td></tr>
+   <tr><td><b>Tulip</b></td><td>Platform rollout</td><td>~$100–250 per screen per month</td><td>No-code apps, AI answers with a page reference</td><td>Answer + source citation</td></tr>
+   <tr><td><b>Augury</b></td><td>Vibration sensors</td><td>quote ($1B+ valuation)</td><td>Machine health</td><td>Explain the cause, not just a red light</td></tr>
+   <tr><td><b>Siemens Industrial Copilot</b></td><td>Siemens stack</td><td>enterprise</td><td>Machine errors in plain language</td><td>Plain-language alarms</td></tr>
+   <tr><td><b>Procense, Azumuta (2025)</b></td><td>Nothing, paper processes</td><td>seed-stage startups</td><td>Digitised work instructions</td><td>Closest to "no hardware", but no money view</td></tr>
+  </tbody>
+ </table>
+ </div>
+ <div class="g2" style="margin-top:22px">
+  <div>
+   <h3>The gap we own</h3>
+   <p>We found nobody who starts from the files a small plant already has, shows losses <b>in local currency</b>, and adds a What-If simulator for the owner. Sensors come later, as Pro.</p>
+  </div>
+  <div>
+   <h3>Kazakhstan context</h3>
+   <ul class="small">
+    <li>Only <b>21.2%</b> of manufacturing firms use any digital solution (national statistics, 2025).</li>
+    <li>State AI programme: 41 projects at 11 <b>large</b> plants. SMEs get almost nothing.</li>
+    <li>A big-plant twin costs billions: the Aktobe ferroalloy plant spent over 5 bn ₸ in 5 years.</li>
+    <li>Business electricity ~31–38 ₸/kWh and rising 10–30% a year in some cities.</li>
+   </ul>
+  </div>
+ </div>
+</div>
+</section>
+
+<section class="band con" id="solution">
+<div class="in">
+ <h2>Our solution: agents read and explain, code does every calculation</h2>
+ <div class="flow" style="margin:16px 0 22px">
+  <div><b>Your files</b><p>Excel/CSV shift log, passport PDFs, a manual form</p></div>
+  <div class="ai"><b>Intake agent</b><p>Claude reads the passports (scans too) and maps unfamiliar Excel columns. You confirm.</p></div>
+  <div><b>Twin + engine</b><p>Python formulas: losses, OEE, kWh/m², bottleneck, hours to service. Tested against sheet 5.</p></div>
+  <div class="ai"><b>Advisor agent</b><p>Calls the engine as tools and writes the plan. A number guard rejects any figure it invented.</p></div>
+  <div><b>Live (Pro)</b><p>Emulator → webhook → passport limits → alarm with ₸/hour</p></div>
+ </div>
+ <h3>Five screens</h3>
+ <div class="screens">
+  <div class="scr"><div class="bar">1 · Company</div><div class="body"><ul><li>Name, industry</li><li>Drop the files, or "load demo plant"</li><li>Column mapping to confirm</li><li>Timer: "twin built in 0:52"</li></ul></div></div>
+  <div class="scr"><div class="bar">2 · Twin</div><div class="body"><ul><li>Chain left → right, editable</li><li>Tiles coloured by status</li><li>Bottleneck outlined</li><li>Manual / Live switch per node</li></ul></div></div>
+  <div class="scr"><div class="bar">3 · Losses</div><div class="body"><ul><li>KPI strip: total ₸, OEE, kWh/m²</li><li>Pareto of losses in ₸</li><li>Receipt per number: formula + source cell</li><li>Self-check vs sheet 5</li><li>AI plan with "✓ all numbers verified"</li></ul></div></div>
+  <div class="scr"><div class="bar">4 · What-If</div><div class="body"><ul><li>Sliders: material price, volume, shifts, downtime, defects, night cycles</li><li>Profit, unit cost, break-even</li><li>"Apply" from a recommendation</li></ul></div></div>
+  <div class="scr"><div class="bar">5 · Live</div><div class="body"><ul><li>"Simulate sensor" button</li><li>Live charts: temperature, vibration, pace</li><li>Alarm: what, why, ₸/hour, what to do</li></ul></div></div>
+ </div>
+ <div class="g2" style="margin-top:24px">
+  <div>
+   <h3>How we use Claude in the product</h3>
+   <ul class="small">
+    <li><b>Sonnet 5.5</b> reads passport PDFs natively, scans included, and returns JSON with value, unit, confidence, a verbatim quote and the page number. Code checks that the quote really is in the PDF.</li>
+    <li><b>Haiku 5.5</b> maps unknown Excel columns from the headers and 5 sample rows. The user confirms and code applies the mapping.</li>
+    <li><b>The advisor</b> runs an agent loop over our tools. Structured output (<code>output_config.format</code>, since forcing a tool is rejected on Sonnet 5.5) and a number guard on the text.</li>
+    <li><b>No API key?</b> Everything still works with rule-based text and a visible "offline mode" badge.</li>
+   </ul>
+  </div>
+  <div>
+   <h3>How we use Claude Code to build it</h3>
+   <ul class="small">
+    <li>CLAUDE.md with the hard rules: the LLM never calculates, unit rules, reference values.</li>
+    <li>The sheet 5 test is written first, and a hook re-runs it after every edit.</li>
+    <li>Subagents: 12 researchers so far, a reference auditor and a UI tester driven by Playwright.</li>
+    <li><code>/verify-twin</code> skill: imports the data pack, replays the emulator and confirms the alarm.</li>
+    <li>A running log of Claude's mistakes and our fixes, which becomes the README examples.</li>
+   </ul>
+  </div>
+ </div>
+</div>
+</section>
+
+<section class="band" id="different">
+<div class="in">
+ <h2>How we beat "a dashboard plus a chatbot on Excel"</h2>
+ <div class="scroll">
+ <table class="stack">
+  <thead><tr><th>#</th><th>Feature</th><th>Why it scores</th><th class="r">Hours</th></tr></thead>
+  <tbody>
+   <tr><td>1</td><td><b>Alarm in money</b>: "Press: 89 °C, 7.3 mm/s, 88 m²/h. ≈130 000 ₸/h of sales at risk. Stop for service."</td><td>Value + video in one sentence</td><td class="r">1.5</td></tr>
+   <tr><td>2</td><td><b>Receipts</b>: click any ₸ to see formula, inputs, source cell</td><td>Answers "can I trust this?"</td><td class="r">2–3</td></tr>
+   <tr><td>3</td><td><b>Apply → What-If → payback</b></td><td>Insight becomes action</td><td class="r">2</td></tr>
+   <tr><td>4</td><td><b>Number guard</b> badge on AI text</td><td>Technical quality, shows the hybrid rule</td><td class="r">1.5</td></tr>
+   <tr><td>5</td><td><b>Self-check</b> panel vs sheet 5</td><td>Jury verifies us in one glance</td><td class="r">1</td></tr>
+   <tr><td>6</td><td><b>Timer + Manual→Live switch</b></td><td>Proves "15 min, no hardware"</td><td class="r">1.5</td></tr>
+   <tr><td>7</td><td><b>Messy data</b>: metal and mill sheets, separate CSVs</td><td>Most teams hard-code one plant</td><td class="r">2</td></tr>
+   <tr><td>8</td><td><b>Photo of a paper journal</b> → table (Claude vision)</td><td>Big wow, fits paper-based SMEs</td><td class="r">only if time</td></tr>
+  </tbody>
+ </table>
+ </div>
+ <p class="small mute" style="margin-top:10px">Do not build: a generic chatbot, AI-computed numbers, invented benchmark percentiles, a full Kazakh translation, logins, databases, cameras, 1C, or anything that only works with an API key.</p>
+</div>
+</section>
+
+<section class="band con2" id="business">
+<div class="in g2">
+ <div>
+  <h2>Free Lite, paid Pro: payback in weeks, not years</h2>
+  <ul>
+   <li><b>Lite (free):</b> files in, losses in ₸, What-If, one plant.</li>
+   <li><b>Pro (~39 000 ₸/month, estimate):</b> live sensors via webhook or MQTT, Telegram alarms, 1C sync, history, several users.</li>
+   <li><b>Pilot hardware:</b> one smart meter, three current clamps and one vibration sensor, about 150–400 k ₸ (estimate).</li>
+  </ul>
+ </div>
+ <div>
+  <h3>For AstanaBetonProm</h3>
+  <div class="scroll"><table>
+   <tbody>
+    <tr><td>Measurable losses</td><td class="r num">1 013 791 ₸/month</td></tr>
+    <tr><td>If Pro recovers 20%</td><td class="r num">≈ 203 000 ₸/month</td></tr>
+    <tr><td>Pro subscription</td><td class="r num">39 000 ₸/month</td></tr>
+    <tr><td>Competitor entry price</td><td class="r num">$15–50k/yr ≈ 7.5–25 M ₸</td></tr>
+   </tbody>
+  </table></div>
+  <p class="small mute">Prices and the 20% recovery are assumptions. In the product they will be sliders.</p>
+ </div>
+</div>
+</section>
+
+<section class="band" id="traps">
+<div class="in g2">
+ <div>
+  <h2>Traps in the data that will cost other teams points</h2>
+  <ul>
+   <li>Defects are a fraction in Excel (0.07) but a percent in benchmarks and telemetry (7.0).</li>
+   <li>Defect loss uses <b>actual</b> output (790) and <b>material</b> cost (1 850), not the sale price.</li>
+   <li>The defect-rate column is formulas with no stored values, so recompute from m².</li>
+   <li>The jury may upload each sheet as a separate CSV.</li>
+   <li>The 2nd shift's last hour is in the night zone, but the answer key ignores it. Don't "improve" past the key.</li>
+   <li>The 105 m²/h limit is not in the passport. It comes from the brief and the emulator, so label it that way.</li>
+  </ul>
+ </div>
+ <div>
+  <h3>Risks to our score</h3>
+  <ol>
+   <li><b>Nothing works end to end</b> → build one thin working slice first, commit every 30 min.</li>
+   <li><b>Numbers off</b> → sheet 5 test first, re-run on every edit.</li>
+   <li><b>Jury can't start it</b> → one command, demo plant preloaded, works without a key, exact emulator command in the README.</li>
+   <li><b>Claude story looks generic</b> → real corrections in the log, many small commits.</li>
+   <li><b>Video rushed</b> → script now, record at 18:30 on a stable build.</li>
+  </ol>
+ </div>
+</div>
+</section>
+
+<section class="band con" id="plan">
+<div class="in g2">
+ <div>
+  <h2>From now to 19:00</h2>
+  <div class="time">
+   <span class="t">16:10–16:55</span><span>Engine + sheet 5 test passing; importer for xlsx and CSV; FastAPI with import, analysis and webhook</span>
+   <span class="t">16:55–17:40</span><span>UI: company, chain, losses with receipts and self-check, What-If</span>
+   <span class="t">17:40–18:10</span><span>Live mode: simulate button, alarm in ₸; AI layer with offline fallback</span>
+   <span class="t">18:10–18:30</span><span>/verify-twin, UI tester, README, Claude Code log</span>
+   <span class="t">18:30–18:50</span><span>Record the 2-minute video, final commit and push</span>
+  </div>
+ </div>
+ <div>
+  <h3>Video script (2:00)</h3>
+  <ol class="small">
+   <li><b>0:00–0:15</b> You: "I worked at Mercedes-Benz and Efes. There this costs millions. A 16-person plant in Astana runs on Excel."</li>
+   <li><b>0:15–0:45</b> Drop the files. The chain appears, three red leaks, 1 013 791 ₸/month.</li>
+   <li><b>0:45–1:05</b> Click a number to see its receipt. Self-check: green against the answer key.</li>
+   <li><b>1:05–1:25</b> "Apply" a recommendation, the sliders move, profit changes.</li>
+   <li><b>1:25–1:45</b> Run the emulator: the press switches to Live, turns red, and shows ≈130 000 ₸/h.</li>
+   <li><b>1:45–2:00</b> CLAUDE.md, the test hook catching a mistake, subagents, git log. "Free Lite, paid Pro."</li>
+  </ol>
+ </div>
+</div>
+</section>
+
+<section class="band" id="brainstorm">
+<div class="in">
+ <h2>Brainstorm: eight decisions for us to make together</h2>
+ <p class="mute">My recommendation is highlighted. Tell me which ones you'd change, or say "go with all".</p>
+ <div class="g2">
+  <div>
+   <div class="q"><h3>1. Hero moment for the video</h3><p class="rec">Live alarm in ₸ plus receipts, or photo of a paper journal? <b>Alarm + receipts</b>: it's in the brief and the jury tests it.</p></div>
+   <div class="q"><h3>2. Photo of a paper journal (Claude vision)</h3><p class="rec">Big wow, but extra risk. <b>Only if we finish by 18:15.</b></p></div>
+   <div class="q"><h3>3. UI language</h3><p class="rec">The data and jury are Russian-speaking. <b>Russian UI</b>, English README.</p></div>
+   <div class="q"><h3>4. Frontend tech</h3><p class="rec">React needs a build step the jury must repeat. <b>Plain HTML + JS served by FastAPI</b>: one command.</p></div>
+  </div>
+  <div>
+   <div class="q"><h3>5. How honest is the name</h3><p class="rec">"Twin" sells, "model/shadow" is accurate. <b>Say "Lite twin = digital model, Pro = digital shadow"</b> in the README; judges reward honesty.</p></div>
+   <div class="q"><h3>6. Night-tariff advice</h3><p class="rec">Zones aren't everywhere. <b>Show it as a scenario with editable tariffs</b>, keep the answer key number as the headline.</p></div>
+   <div class="q"><h3>7. Alarm money: sales or margin</h3><p class="rec">≈130 000 ₸/h of sales vs ≈82 000 ₸/h of margin. <b>Show margin, with sales in the receipt</b>: more conservative, harder to argue with.</p></div>
+   <div class="q"><h3>8. Who is on camera</h3><p class="rec">Your plant experience is the strongest value argument we have. <b>You narrate the first and last 15 seconds.</b></p></div>
+  </div>
+ </div>
+</div>
+</section>
+
+<section class="band con2" id="sources">
+<div class="in">
+ <h2>Sources</h2>
+ <p class="small">Case data: <code>dataset/</code> and the brief PDF in the repo. Every plant number above was computed twice: by hand and by a separate analyst agent. Web research by 12 Claude Code subagents on 2 December 2026. Vendor figures are self-reported, and Pro prices are estimates.</p>
+ <ul class="src">
+  <li><a href="https://www.guidewheel.com/lp/oee">Guidewheel OEE</a> · <a href="https://www.guidewheel.com/lp/alerts">Guidewheel alerts</a> · <a href="https://www.rfp.wiki/vendors/guidewheel">Guidewheel pricing (rfp.wiki)</a></li>
+  <li><a href="https://www.machinemetrics.com/blog/new-shop-floor-dashboard-look">MachineMetrics shop floor dashboard</a> · <a href="https://machinemetrics.com/blog/adding-human-context-to-data-the-machinemetrics-operator-view">Operator view</a></li>
+  <li><a href="https://www.g2.com/products/amper/pricing">Amper pricing (G2)</a> · <a href="https://www.capterra.com/p/187341/Evocon">Evocon (Capterra)</a> · <a href="https://www.g2.com/products/Evocon/reviews">Evocon reviews (G2)</a></li>
+  <li><a href="https://tulip.co/press/ai-composer-announcement/">Tulip AI Composer</a> · <a href="https://tulip.co/blog/frontline-copilot-update-spring-2024/">Tulip Frontline Copilot</a> · <a href="https://techcrunch.com/2025/02/19/augury-raises-73m-on-a-1b-valuation-for-ai-to-detect-malfunctions-in-factory-machines">Augury (TechCrunch)</a></li>
+  <li><a href="https://press.siemens.com/global/en/pressrelease/siemens-introduces-ai-agents-industrial-automation">Siemens AI agents</a> · <a href="https://iconnect007.com/article/146886/procense-raises-15m-in-seed-funding-to-accelerate-aipowered-manufacturing/146883/ein">Procense</a> · <a href="https://roboticsandautomationnews.com/2025/11/14/azumuta-raises-e8-million-to-accelerate-digitalization-and-ai-supported-work-instructions-in-manufacturing/96602">Azumuta</a></li>
+  <li><a href="https://www.inbusiness.kz/ru/last/bolee-21-promyshlennyh-predpriyatij-kazahstana-pereshli-na-cifrovye-tehnologii">21% of KZ plants digital (inbusiness.kz)</a> · <a href="https://www.gov.kz/memleket/entities/mps/press/news/details/1154511?lang=ru">AI roadmap (gov.kz)</a> · <a href="https://www.kazpravda.kz/n/ii-i-cifrovye-dvoyniki-kak-moderniziruyut-proizvodstvo-na-aktyubinskom-zavode-ferrosplavov">Aktobe ferroalloy twin (Kazpravda)</a></li>
+  <li><a href="https://finratings.kz/news/3410-v-astane-izmenilis-tarify-na-elektroenergiiu/">Astana business tariff</a> · <a href="https://inbusiness.kz/ru/last/v-almaty-uravnyali-dnevnye-i-nochnye-tarify-na-elektroenerg">Almaty equalised day/night tariffs</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/Digital_twin_integration_level">Model / shadow / twin (Kritzinger)</a> · <a href="https://standards.iteh.ai/catalog/standards/iso/7df6fef2-6487-43da-9a48-eaba332a9ffc/iso-23247-1-2021">ISO 23247</a> · <a href="https://oee.com/oee-six-big-losses">Six big losses</a> · <a href="https://tractian.com/en/blog/world-class-oee">World-class OEE</a></li>
+  <li><a href="https://platform.claude.com/docs/en/build-with-claude/pdf-support">Claude PDF support</a> · <a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs">Structured outputs</a> · <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner">Tool runner</a> · <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool">Advisor tool</a></li>
+  <li><a href="https://www.edtechinnovationhub.com/news/a-doctor-a-carpenter-and-a-teacher-win-anthropics-global-opus-47-hackathon">Opus 4.7 hackathon winners</a> · <a href="https://satu.kz/Pqrsidn.html">Mercury 230 meter price (satu.kz)</a> · <a href="https://astanahub.com/en/blog/lokalizatsiia-dannykh-v-kazakhstane-chto-nuzhno-znat-it-kompanii">Data localisation in KZ (Astana Hub)</a></li>
+ </ul>
+ <footer>Prepared for the team, Claude Code Build Day, 2 December 2026.</footer>
+</div>
+</section>
+</body>
+</html>

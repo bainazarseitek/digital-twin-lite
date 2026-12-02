@@ -1,0 +1,41 @@
+[project]
+name = "qaztwin"
+version = "0.1.0"
+description = "QazTwin Lite: a lite digital twin for SME plants in Kazakhstan"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+  "openpyxl>=3.1",
+  "python-multipart>=0.0.9",
+  "pypdf>=4.0",
+  "anthropic>=0.40",
+  "python-dotenv>=1.0",
+]
+
+[project.scripts]
+qaztwin = "qaztwin.app:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["qaztwin"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 125
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "SIM", "RUF"]
+# B008: FastAPI's Body()/File() defaults are the framework's idiom. RUF001-003: Russian and ₸ text is intended.
+# E731: short lambdas are used deliberately for local helpers.
+ignore = ["E501", "B008", "B905", "RUF001", "RUF002", "RUF003", "E731", "SIM108", "UP017", "RUF007", "RUF005"]
